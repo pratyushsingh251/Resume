@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratyush Kumar Singh | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f766e', /* Teal-700 */
+                        secondary: '#111827', /* Gray-900 */
+                        accent: '#f59e0b', /* Amber-500 */
+                        surface: '#ffffff',
+                        background: '#f3f4f6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #0f766e, #0d9488);
+        }
+
+        /* Nav Link Active State */
+        .nav-link.active {
+            color: #0f766e;
+            font-weight: 700;
+        }
+        .nav-link.active::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #0f766e;
+            margin-top: 2px;
+            border-radius: 2px;
+        }
+
+        /* Page Transitions */
+        .page-section {
+            display: none; /* Hidden by default */
+            min-height: calc(100vh - 80px); /* Full height minus nav */
+            padding-top: 80px;
+        }
+        
+        .page-section.active-page {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        /* Card Hover Effect */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Timeline Dot */
+        .timeline-dot::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            border: 4px solid #0f766e;
+            border-radius: 50%;
+            top: 6px;
+            left: -9px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <span class="text-2xl font-bold tracking-tighter text-gray-900">Pratyush<span class="text-primary">.</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="nav-link text-gray-600 hover:text-primary font-medium transition px-1">Home</a>
+                    <a href="#resume" class="nav-link text-gray-600 hover:text-primary font-medium transition px-1">Resume</a>
+                    <a href="#projects" class="nav-link text-gray-600 hover:text-primary font-medium transition px-1">Projects</a>
+                    <a href="#biodata" class="nav-link text-gray-600 hover:text-primary font-medium transition px-1">Bio-Data</a>
+                    <a href="mailto:Pratyush13032006@gmail.com" class="px-5 py-2.5 bg-primary text-white font-medium rounded-full hover:bg-teal-800 transition shadow-lg shadow-teal-500/30">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#home" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">Home</a>
+                <a href="#resume" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">Resume</a>
+                <a href="#projects" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">Projects</a>
+                <a href="#biodata" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50 rounded-md">Bio-Data</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow">
+
+        <!-- ================= PAGE: HOME ================= -->
+        <section id="home-page" class="page-section bg-white">
+            <div class="relative pt-12 pb-20 lg:pt-32 lg:pb-32 overflow-hidden h-full flex items-center">
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                    <div class="text-center max-w-4xl mx-auto">
+                        <div class="inline-block px-4 py-1.5 bg-teal-50 rounded-full border border-teal-100 mb-6 animate-fade-in">
+                            <p class="text-primary font-bold text-sm tracking-wide uppercase">Software Engineering Student</p>
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 mb-8 leading-tight animate-fade-in" style="animation-delay: 0.1s;">
+                            Building Digital <br>
+                            <span class="text-gradient">Experiences</span>
+                        </h1>
+                        <p class="text-xl md:text-2xl text-gray-600 mb-10 leading-relaxed max-w-2xl mx-auto animate-fade-in" style="animation-delay: 0.2s;">
+                            Hello, I'm <strong>Pratyush Kumar Singh</strong>. I turn complex problems into elegant, efficient code. Passionate about Full Stack Development & AI.
+                        </p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in" style="animation-delay: 0.3s;">
+                            <a href="#projects" class="px-8 py-4 bg-gray-900 text-white font-bold rounded-xl hover:bg-gray-800 transition shadow-xl transform hover:-translate-y-1">View My Work</a>
+                            <a href="#resume" class="px-8 py-4 bg-white text-gray-900 border-2 border-gray-200 font-bold rounded-xl hover:border-primary hover:text-primary transition transform hover:-translate-y-1">See Resume</a>
+                        </div>
+                        
+                        <!-- Quick Stats -->
+                        <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-gray-100 pt-10 animate-fade-in" style="animation-delay: 0.4s;">
+                            <div>
+                                <span class="block text-3xl font-bold text-gray-900">3+</span>
+                                <span class="text-sm text-gray-500 font-medium">Major Projects</span>
+                            </div>
+                            <div>
+                                <span class="block text-3xl font-bold text-gray-900">4+</span>
+                                <span class="text-sm text-gray-500 font-medium">Languages</span>
+                            </div>
+                            <div>
+                                <span class="block text-3xl font-bold text-gray-900">2027</span>
+                                <span class="text-sm text-gray-500 font-medium">Graduation Year</span>
+                            </div>
+                             <div>
+                                <span class="block text-3xl font-bold text-gray-900">100%</span>
+                                <span class="text-sm text-gray-500 font-medium">Dedication</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: RESUME ================= -->
+        <section id="resume-page" class="page-section bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-900">Resume & Skills</h2>
+                    <p class="text-gray-500 mt-2">My educational background and technical proficiency</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    
+                    <!-- Left Column: Education -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200 mb-8">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-8 flex items-center">
+                                <span class="bg-teal-100 p-2 rounded-lg mr-3 text-primary">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path></svg>
+                                </span>
+                                Education Timeline
+                            </h3>
+                            
+                            <div class="relative border-l-2 border-gray-200 ml-3 space-y-12">
+                                <!-- Degree -->
+                                <div class="relative pl-10 timeline-dot">
+                                    <span class="text-xs font-bold bg-primary text-white px-2 py-1 rounded mb-2 inline-block">2024 - Present</span>
+                                    <h4 class="text-lg font-bold text-gray-900">Bachelor of Engineering (CSE)</h4>
+                                    <div class="text-primary font-semibold">Bangalore Institute of Technology</div>
+                                    <p class="text-gray-600 mt-2 text-sm">
+                                        Focusing on Data Structures, Algorithms, Web Technologies, and Database Management Systems.
+                                    </p>
+                                </div>
+
+                                <!-- 12th -->
+                                <div class="relative pl-10 timeline-dot">
+                                    <span class="text-xs font-bold bg-gray-200 text-gray-700 px-2 py-1 rounded mb-2 inline-block">Completed 2024</span>
+                                    <h4 class="text-lg font-bold text-gray-900">Higher Secondary (XII)</h4>
+                                    <div class="text-primary font-semibold">Holy Mission Senior Secondary School</div>
+                                    <p class="text-gray-600 mt-2 text-sm">
+                                        Specialized in Physics, Chemistry, and Mathematics (PCM).
+                                    </p>
+                                </div>
+
+                                <!-- 10th -->
+                                <div class="relative pl-10 timeline-dot">
+                                    <span class="text-xs font-bold bg-gray-200 text-gray-700 px-2 py-1 rounded mb-2 inline-block">Completed 2022</span>
+                                    <h4 class="text-lg font-bold text-gray-900">Secondary School (X)</h4>
+                                    <div class="text-primary font-semibold">Holy Mission Senior Secondary School</div>
+                                    <p class="text-gray-600 mt-2 text-sm">
+                                        Strong foundation in Computer Applications and Mathematics.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Professional Summary Card -->
+                         <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-200">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">Professional Summary</h3>
+                            <p class="text-gray-600 leading-relaxed">
+                                I am an ambitious Computer Science Engineering student. My journey in technology is driven by a relentless curiosity. With a strong foundation in <strong>Data Structures and Algorithms</strong> and <strong>Full Stack Development</strong>, I specialize in creating responsive, user-centric web applications. I thrive in collaborative environments and my goal is to leverage technical expertise to drive innovation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Skills -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border border-teal-100 sticky top-24">
+                            <h3 class="text-xl font-bold text-gray-900 mb-6">Technical Arsenal</h3>
+                            
+                            <div class="space-y-8">
+                                <div>
+                                    <h4 class="text-xs uppercase tracking-wider text-gray-500 font-bold mb-3 border-b pb-1">Languages</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-md text-sm font-semibold">Java</span>
+                                        <span class="px-3 py-1 bg-yellow-50 text-yellow-700 border border-yellow-100 rounded-md text-sm font-semibold">Python</span>
+                                        <span class="px-3 py-1 bg-gray-100 text-gray-700 border border-gray-200 rounded-md text-sm font-semibold">C++</span>
+                                        <span class="px-3 py-1 bg-yellow-50 text-yellow-700 border border-yellow-100 rounded-md text-sm font-semibold">JS (ES6+)</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-xs uppercase tracking-wider text-gray-500 font-bold mb-3 border-b pb-1">Web Technologies</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 bg-cyan-50 text-cyan-700 border border-cyan-100 rounded-md text-sm font-semibold">React.js</span>
+                                        <span class="px-3 py-1 bg-green-50 text-green-700 border border-green-100 rounded-md text-sm font-semibold">Node.js</span>
+                                        <span class="px-3 py-1 bg-gray-100 text-gray-700 border border-gray-200 rounded-md text-sm font-semibold">Express</span>
+                                        <span class="px-3 py-1 bg-sky-50 text-sky-700 border border-sky-100 rounded-md text-sm font-semibold">Tailwind</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-xs uppercase tracking-wider text-gray-500 font-bold mb-3 border-b pb-1">Tools & DB</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 bg-green-50 text-green-700 border border-green-100 rounded-md text-sm font-semibold">MongoDB</span>
+                                        <span class="px-3 py-1 bg-blue-50 text-blue-700 border border-blue-100 rounded-md text-sm font-semibold">MySQL</span>
+                                        <span class="px-3 py-1 bg-orange-50 text-orange-700 border border-orange-100 rounded-md text-sm font-semibold">Git/GitHub</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: PROJECTS ================= -->
+        <section id="projects-page" class="page-section bg-gray-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">Featured Projects</h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">A selection of my technical projects demonstrating my ability to solve real-world problems.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Project 1 -->
+                    <div class="bg-gray-800 rounded-xl p-6 hover-card border border-gray-700 flex flex-col h-full">
+                        <div class="mb-4">
+                            <div class="h-12 w-12 bg-teal-500 rounded-lg flex items-center justify-center mb-4 shadow-lg shadow-teal-500/20">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 7m0 13V7m0 0L9.553 2.276A1 1 0 009 3.118v10.582"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Smart Campus Navigator</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                                A dynamic web application helping students navigate campus efficiently. Uses graph algorithms to calculate shortest paths.
+                            </p>
+                        </div>
+                        <div class="mt-auto bg-gray-900/50 p-4 rounded-lg">
+                            <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Tech Stack</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs bg-gray-700 px-2 py-1 rounded text-teal-300 border border-teal-900">React</span>
+                                <span class="text-xs bg-gray-700 px-2 py-1 rounded text-teal-300 border border-teal-900">Algorithms</span>
+                                <span class="text-xs bg-gray-700 px-2 py-1 rounded text-teal-300 border border-teal-900">Leaflet</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="bg-gray-800 rounded-xl p-6 hover-card border border-gray-700 flex flex-col h-full">
+                        <div class="mb-4">
+                            <div class="h-12 w-12 bg-indigo-500 rounded-lg flex items-center justify-center mb-4 shadow-lg shadow-indigo-500/20">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">CryptoSafe Vault</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                                A secure, localized password manager and file encryption tool implementing hashing and symmetric encryption standards.
+                            </p>
+                        </div>
+                        <div class="mt-auto bg-gray-900/50 p-4 rounded-lg">
+                            <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Tech Stack</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs bg-gray-700 px-2 py-1 rounded text-indigo-300 border border-indigo-900">Python</span>
+                                <span class="text-xs bg-gray-700 px-2 py-1 rounded text-indigo-300 border border-indigo-900">Tkinter</span>
+                                <span class="text-xs bg-gray-700 px-2 py-1 rounded text-indigo-300 border border-indigo-900">SQLite</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="bg-gray-800 rounded-xl p-6 hover-card border border-gray-700 flex flex-col h-full">
+                        <div class="mb-4">
+                            <div class="h-12 w-12 bg-rose-500 rounded-lg flex items-center justify-center mb-4 shadow-lg shadow-rose-500/20">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">EduBot Assistant</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                                AI-powered chatbot for student query resolution. Uses NLP to understand intent regarding schedules and syllabus.
+                            </p>
+                        </div>
+                        <div class="mt-auto bg-gray-900/50 p-4 rounded-lg">
+                            <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Tech Stack</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-xs bg-gray-700 px-2 py-1 rounded text-rose-300 border border-rose-900">Python</span>
+                                <span class="text-xs bg-gray-700 px-2 py-1 rounded text-rose-300 border border-rose-900">NLP</span>
+                                <span class="text-xs bg-gray-700 px-2 py-1 rounded text-rose-300 border border-rose-900">Flask</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE: BIODATA ================= -->
+        <section id="biodata-page" class="page-section bg-teal-900 text-white">
+            <div class="relative w-full h-full min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden py-12">
+                <!-- Decoration Circles -->
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-teal-800 opacity-30 blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-teal-600 opacity-20 blur-3xl"></div>
+
+                <div class="max-w-4xl w-full px-4 relative z-10">
+                    <div class="text-center mb-10">
+                        <h2 class="text-4xl font-bold">Personal Bio-Data</h2>
+                        <div class="h-1 w-20 bg-teal-500 mx-auto mt-4 rounded"></div>
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 md:p-12 border border-white/20 shadow-2xl">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12 text-lg">
+                            
+                            <div class="group">
+                                <p class="text-teal-200 text-sm font-semibold uppercase tracking-wider mb-2">Full Name</p>
+                                <p class="font-medium text-white text-xl border-b border-white/10 pb-2">Pratyush Kumar Singh</p>
+                            </div>
+
+                            <div class="group">
+                                <p class="text-teal-200 text-sm font-semibold uppercase tracking-wider mb-2">Date of Birth</p>
+                                <p class="font-medium text-white text-xl border-b border-white/10 pb-2">13th March, 2006</p>
+                            </div>
+
+                            <div class="group">
+                                <p class="text-teal-200 text-sm font-semibold uppercase tracking-wider mb-2">Email Address</p>
+                                <a href="mailto:Pratyush13032006@gmail.com" class="font-medium text-white text-xl border-b border-white/10 pb-2 hover:text-teal-300 transition block break-all">Pratyush13032006@gmail.com</a>
+                            </div>
+
+                            <div class="group">
+                                <p class="text-teal-200 text-sm font-semibold uppercase tracking-wider mb-2">Phone Number</p>
+                                <a href="tel:8789464246" class="font-medium text-white text-xl border-b border-white/10 pb-2 hover:text-teal-300 transition block">+91 87894 64246</a>
+                            </div>
+
+                            <div class="group">
+                                <p class="text-teal-200 text-sm font-semibold uppercase tracking-wider mb-2">Nationality</p>
+                                <p class="font-medium text-white text-xl border-b border-white/10 pb-2">Indian</p>
+                            </div>
+
+                            <div class="group">
+                                <p class="text-teal-200 text-sm font-semibold uppercase tracking-wider mb-2">Languages Known</p>
+                                <p class="font-medium text-white text-xl border-b border-white/10 pb-2">English, Hindi</p>
+                            </div>
+
+                            <div class="group md:col-span-2 mt-4">
+                                <p class="text-teal-200 text-sm font-semibold uppercase tracking-wider mb-3">Hobbies & Interests</p>
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="px-4 py-2 bg-teal-800/50 rounded-lg text-sm border border-teal-700/50">Web Development</span>
+                                    <span class="px-4 py-2 bg-teal-800/50 rounded-lg text-sm border border-teal-700/50">Cricket</span>
+                                    <span class="px-4 py-2 bg-teal-800/50 rounded-lg text-sm border border-teal-700/50">Strategic Gaming</span>
+                                    <span class="px-4 py-2 bg-teal-800/50 rounded-lg text-sm border border-teal-700/50">Tech Blogging</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xl font-bold tracking-tight mb-2">Pratyush.</p>
+            <div class="text-gray-500 text-sm">
+                &copy; 2025 Pratyush Kumar Singh. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for SPA Routing -->
+    <script>
+        // Pages Configuration
+        const pages = ['home', 'resume', 'projects', 'biodata'];
+
+        function navigateTo(pageId) {
+            // 1. Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active-page');
+            });
+
+            // 2. Show target page
+            const targetPage = document.getElementById(pageId + '-page');
+            if (targetPage) {
+                targetPage.classList.add('active-page');
+            }
+
+            // 3. Update Nav Links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === '#' + pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // 4. Update Mobile Menu (Close it)
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+
+            // 5. Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Router Logic handles Back/Forward buttons
+        function router() {
+            const hash = window.location.hash.slice(1) || 'home';
+            if (pages.includes(hash)) {
+                navigateTo(hash);
+            } else {
+                navigateTo('home');
+            }
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Initialize Router
+        window.addEventListener('hashchange', router);
+        window.addEventListener('load', router);
+
+    </script>
+
+</body>
+</html>
